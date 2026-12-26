@@ -1,7 +1,7 @@
 CREATE DATABASE SUNBEAM;
 USE SUNBEAM;
 
-CREATE TABLE courses (course_id INT PRIMARY KEY AUTO_INCREMENT, course_name VARCHAR(150),description TEXT, start_date DATE, end_date DATE, total_planned_hours DECIMAL(8,3),hours ENUM('Pending','Completed','Rejected') DEFAULT 'Pending');
+CREATE TABLE courses (course_id INT PRIMARY KEY AUTO_INCREMENT, course_name VARCHAR(150),description TEXT, start_date DATE, end_date DATE, total_planned_hours DECIMAL(8,3),status ENUM('Pending','Completed','Rejected') DEFAULT 'Pending');
 CREATE TABLE module(module_id INT PRIMARY KEY ,course_id INT REFERENCES courses(course_id),module_name VARCHAR(150), description TEXT, planned_hours DECIMAL(8,2), status ENUM('Pending','Completed','Rejected') DEFAULT 'Pending');
 CREATE TABLE schedules(schedule_id INT PRIMARY KEY, course_id INT REFERENCES courses(course_id), module_id INT REFERENCES module(module_id),
                         staff_id INT, schedule_date DATE, start_time TIME, end_time TIME, session_type ENUM('Lab','Lecture') DEFAULT 'Lab',
