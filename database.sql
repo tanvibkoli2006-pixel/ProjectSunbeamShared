@@ -25,7 +25,7 @@ desc teaching_logs;
 
 
 INSERT INTO courses
-(course_id, course_name, description, start_date, end_date, total_planned_hours, hours)
+(course_id, course_name, description, start_date, end_date, total_planned_hours, status)
 VALUES
 (1, 'Java Programming', 'Core Java and Object Oriented Programming', '2026-01-01', '2026-02-28', 60.000, 'Pending'),
 (2, 'Python Programming', 'Python basics and advanced concepts', '2026-01-05', '2026-03-05', 50.000, 'Pending'),
