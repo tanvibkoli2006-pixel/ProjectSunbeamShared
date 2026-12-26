@@ -9,7 +9,7 @@ CREATE TABLE schedules(schedule_id INT PRIMARY KEY, course_id INT REFERENCES cou
                         );
 CREATE TABLE users(
                     user_id INT AUTO_INCREMENT PRIMARY KEY , name VARCHAR(100), email VARCHAR(100) UNIQUE, password VARCHAR(255) UNIQUE, phone VARCHAR(15), designation VARCHAR(100), role ENUM('Teacher','Technical Lead') DEFAULT 'Teacher',
-                     status ENUM('Pending','Completed','Rejected') DEFAULT 'Pending'
+                     status ENUM('Pending','Completed','Rejected','Activate','Deactivate') DEFAULT 'Pending'
                    );
 
 CREATE TABLE teaching_logs(
