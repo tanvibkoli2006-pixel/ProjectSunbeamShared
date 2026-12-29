@@ -1,14 +1,16 @@
 CREATE DATABASE SUNBEAM;
 USE SUNBEAM;
 
-CREATE TABLE courses (course_id INT PRIMARY KEY AUTO_INCREMENT, course_name VARCHAR(150),description TEXT, start_date DATE, end_date DATE, total_planned_hours DECIMAL(8,3),status ENUM('Pending','Completed','Rejected') DEFAULT 'Pending');
+
+CREATE TABLE courses (course_id INT PRIMARY KEY AUTO_INCREMENT, course_name VARCHAR(150),description TEXT, start_date DATE, end_date DATE, total_planned_hours DECIMAL(8,3), status ENUM('Pending','Completed','Rejected') DEFAULT 'Pending');
 CREATE TABLE module(module_id INT PRIMARY KEY ,course_id INT REFERENCES courses(course_id),module_name VARCHAR(150), description TEXT, planned_hours DECIMAL(8,2), status ENUM('Pending','Completed','Rejected') DEFAULT 'Pending');
 CREATE TABLE schedules(schedule_id INT PRIMARY KEY AUTO_INCREMENT, course_id INT REFERENCES courses(course_id), module_id INT REFERENCES module(module_id),
                         staff_id INT, schedule_date DATE, start_time TIME, end_time TIME, session_type ENUM('Lab','Lecture') DEFAULT 'Lab',
                         topic VARCHAR(255), status ENUM('Pending','Completed','Rejected') DEFAULT 'Pending', created_by INT, created_at TIMESTAMP
                         );
+                        
 CREATE TABLE users(
-                    user_id INT AUTO_INCREMENT PRIMARY KEY , name VARCHAR(100), email VARCHAR(100) UNIQUE, password VARCHAR(255) UNIQUE, phone VARCHAR(15), designation VARCHAR(100), role ENUM('Teacher','Technical Lead') DEFAULT 'Teacher',
+                    user_id INT AUTO_INCREMENT PRIMARY KEY , name VARCHAR(100), email VARCHAR(100) UNIQUE, password VARCHAR(255) UNIQUE, phone VARCHAR(15), designation VARCHAR(100), role ENUM('Teacher','Admin') DEFAULT 'Teacher',
                      status ENUM('Pending','Completed','Rejected','Activate','Deactivate') DEFAULT 'Pending'
                    );
 
@@ -51,7 +53,7 @@ VALUES
 (2, 'Priya Sharma', 'priya@gmail.com', 'priya123', '9876543211', 'Python Trainer', 'Teacher', 'Completed'),
 (3, 'Amit Kulkarni', 'amit@gmail.com', 'amit123', '9876543212', 'Web Development Trainer', 'Teacher', 'Pending'),
 (4, 'Sneha Joshi', 'sneha@gmail.com', 'sneha123', '9876543213', 'Database Trainer', 'Teacher', 'Completed'),
-(5, 'Neha Desai', 'neha@gmail.com', 'neha123', '9876543214', 'Technical Lead', 'Technical Lead', 'Completed'),
+(5, 'Neha Desai', 'neha@gmail.com', 'neha123', '9876543214', 'Technical Lead', 'Admin', 'Completed'),
 (6, 'Karan Shah', 'karan@gmail.com', 'karan123', '9876543215', 'ML Trainer', 'Teacher', 'Rejected');
 
 INSERT INTO schedules
@@ -88,3 +90,4 @@ SELECT * FROM users;
 SELECT * FROM schedules;
 
 SELECT * FROM teaching_logs;
+
